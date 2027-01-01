@@ -1,6 +1,6 @@
 // Thay thông tin ở đây, lưu và tải lại index.html để xem.
 window.CARD = {
-  to: "...",
+  to: "Linh",
   from: "Long",
   lines: ["Mong người đi xa luôn có lối về,", "người ở gần luôn có nhau."],
   paragraphs: [
