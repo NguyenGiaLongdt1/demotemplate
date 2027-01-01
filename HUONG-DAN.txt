@@ -1,0 +1,44 @@
+BẾN TRĂNG 2027 · V28
+===================
+1. Giải nén. Mở cả thư mục HappyNewYear2027 bằng VS Code. Dùng Live Server chạy index.html. Muốn thử ngay, mở trực tiếp Ben-Trang-V28.html bằng Chrome hoặc Safari.
+2. Mở create.html trong trình duyệt, sửa tên, hai dòng ngoài bìa, lời chúc và ba bí mật trong các ngôi sao. {ten} tự đổi thành tên người nhận. Dùng lời nhắn ngắn ngoài bìa để không che tranh. Xem thử từ đầu và chọn Xuất thiệp HTML. Đặt file tải xuống trong thư mục riêng tránh ghi đè mã nguồn. Thay đổi trong trang soạn không tự lưu.
+3. Ảnh và giọng nói: thêm bằng các ô chọn tệp trong trang soạn. Nên dùng ảnh JPEG hoặc WebP nhẹ và đoạn ghi âm MP3. File được nhúng trong thiệp đã xuất. Tự kiểm tra trên thiết bị người nhận.
+4. Nếu thích sửa code trực tiếp, chỉnh config.js rồi tải lại index.html. Khi chạy project có thể dùng đường dẫn ảnh/ghi âm tương đối trong config.js. Mở index.html#replay rồi tải lại để xem hoạt cảnh lần nữa. Máy bật giảm chuyển động sẽ không có màn mở đầu và hạt động.
+5. Chỉ khi muốn cập nhật mẫu HTML đơn và trang soạn sau khi sửa mã nguồn, chạy python build_editor.py (Python 3.10+, môi trường UTF-8) trong thư mục. Thao tác này tạo lại create.html và Ben-Trang-V28.html. Nếu có tệp ảnh/âm thanh bổ sung bên ngoài, dùng trình soạn để nhúng khi xuất.
+6. Khi chia sẻ qua GitHub Pages, chỉ cần đưa file index.html xuất từ trình soạn vào thư mục mới, rồi dùng đường dẫn của thư mục đó. Nhập đường dẫn công khai thực vào mục QR của trang soạn để lấy mã. Không đăng file riêng tư: bất kỳ ai truy cập được link đều có thể xem và sao chép toàn bộ nội dung.
+7. Tùy chỉnh: style.css điều khiển bố cục, sky.js điều phối vòng vẽ chung. Tùy chỉnh các lớp trong effects/settings.js. script.js xử lý mở thư, chòm sao, ảnh lưu niệm. Hai tranh nền WebP cho màn dọc và ngang. Thư viện QR của Kazuhiko Arase theo MIT, font có giấy phép kèm theo. Không cần npm hay máy chủ ứng dụng.
+
+HIỆU ỨNG RIÊNG
+- Chạm lên trời để nở pháo hoa năm cánh, chạm mặt nước để thả đèn sen. Khi đọc thư, hoạt cảnh nền tự dừng. Nếu máy bật giảm chuyển động, hiệu ứng bị tắt.
+- Mở effects/settings.js để bật tắt và chỉnh số lượng, chu kỳ. Để thay tạo hình, sửa file tương ứng trong effects/:
+  trong-dong.js   Vành hoa văn xoay quanh tên, phỏng theo trống đồng Đông Sơn.
+  chim-lac.js     Hai hạc trên đa, một trên tre và ba bên sông.
+  gio.js          Gió qua lá đa, tre, hoa và bờ sông.
+  hoa-dang.js     Đèn sen nở, trôi, phản chiếu và gợn nước.
+  anh-trang.js    Ánh sáng chạy theo vành trăng, đèn lồng sáng nhẹ.
+  hoa-dao.js      Cánh đào bay chéo.
+  phao-hoa.js     Pháo hoa nhiều kiểu và tương tác chạm.
+- Bản này dùng ngày 01/01/2027, không phải ngày mùng Một Tết âm lịch. Bạn có thể sửa ngày bên trong header của index.html.
+- Tranh là minh hoạ sáng tạo, không phục dựng một di tích cụ thể.
+
+CHUYỂN ĐỘNG V28
+- effects/linh-vat.js: đầu, sừng và phần cổ trên được tách khỏi tranh và xoay quanh khớp cổ. Thân và chân đứng yên.
+- effects/con-thuyen.js: thuyền, người ngồi và đèn cùng di chuyển. Vệt sáng dưới đèn có lớp riêng.
+- effects/motion.js: dựng các lớp theo hướng màn hình và tạm dừng khi đọc thư hoặc chuyển tab.
+- effects/settings.js: goatAngle = 8 độ, goatPeriod = 8.5 giây, boatDrift = 1, boatPeriod = 30 giây. Đặt goatAngle hoặc boatDrift về 0 để tắt riêng từng chuyển động. Nên giữ nguyên hai file WebP vì đường bao được căn theo đúng bố cục này.
+- Sau khi sửa hiệu ứng, chạy index.html trước để xem. Chạy python build_editor.py khi muốn cập nhật cả trang soạn và bản HTML độc lập. Ảnh PNG tải từ thiệp là ảnh tĩnh.
+
+DÒNG SÔNG V28
+- effects/dong-song.js điều phối nhịp nước, thuyền, hoa đăng trong tranh và các vệt phản chiếu.
+- effects/hoa-dang.js vẽ hoa đăng thả bằng tay và đèn tự trôi. Chạm vùng nước trống, đèn sẽ mở cánh và lan gợn sóng. Các đèn thả bằng tay mờ đi sau khoảng 17 giây.
+- effects/settings.js: wavePeriod = 5.8 giây mỗi nhịp, tăng lên 7 để êm hơn. waveHeight = 1, giảm xuống 0.7 để sóng nhỏ hơn. lotusSpeed = 0.011, giảm xuống 0.008 để đèn trôi chậm hơn. riverFPS giới hạn số lần cập nhật riêng vùng mặt nước, mặc định 30. Trên điện thoại yếu có thể thử 24. Không giảm độ phân giải tranh.
+
+ĐÀN CHIM V28
+- Hạc ra khỏi góc phải, trở lại từ trái rồi đậu tại điểm cũ. Chỉnh birdCount trong effects/settings.js (mặc định 6, đặt 0 để tắt).
+- lotusGlow = 0.38 giữ ánh hoa đăng dịu như V22.
+
+- flightSeconds = 30 cho một chu kỳ đậu, uống nước, bay đi và quay về. Tối thiểu 23 giây.
+- birdCount từ 0 đến 6. Các vị trí chân hạc được đánh dấu trong craneHomes ở effects/chim-lac.js theo tranh dọc và ngang.
+- windStrength = 1 điều chỉnh sức gió. Đặt 0 để tắt gió, wavePeriod = 5.8 là nhịp chung của gió và sóng.
+- V28: đàn hạc bay chéo qua vùng chữ, phía sau nội dung thiệp. Đường bay và nhịp cánh nằm trong effects/chim-lac.js.
+- effects/sao-hac.js tạo sao rơi từ đuôi hạc lúc bay lên. Trong effects/settings.js chỉnh craneStars (0–14, mặc định 8) và starFall (mặc định 1).
